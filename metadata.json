@@ -1,0 +1,6 @@
+{
+  "name": "JASSI AI",
+  "description": "Futuristic multilingual voice and chat AI assistant powered by Gemini AI in English, Hindi, and Nepali.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

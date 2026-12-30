@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JASSI AI</string>
+    <string name="voice_channel_name">JASSI AI Voice Assistant</string>
+    <string name="voice_channel_description">Shows when JASSI AI microphone listening or wake mode is active.</string>
+</resources>

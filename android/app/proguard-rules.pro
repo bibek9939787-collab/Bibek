@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class com.google.firebase.ai.** { *; }
+-keep class com.jassi.ai.model.** { *; }

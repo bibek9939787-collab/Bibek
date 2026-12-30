@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes orb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-pulse-ring {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.46);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-plasma-sweep {
+  from {
+    transform: rotate(0deg) scale(1.04);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@keyframes mic-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes blue-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msg-enter-user {
+  from {
+    opacity: 0;
+    transform: translate(14px, 10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes msg-enter-assistant {
+  from {
+    opacity: 0;
+    transform: translate(-14px, 10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes msg-glow-settle {
+  0% {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5), 0 0 22px rgba(34, 211, 238, 0.22);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0), 0 0 0 rgba(34, 211, 238, 0);
+  }
+}
+
+@keyframes code-block-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thinking-dot {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+.animate-orb-slow {
+  animation: orb-spin-slow 14s linear infinite;
+}
+
+.animate-orb-reverse {
+  animation: orb-spin-reverse 9.5s linear infinite;
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse-ring 1.85s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-orb-plasma {
+  animation: orb-plasma-sweep 8s linear infinite;
+}
+
+.animate-mic-blink {
+  animation: mic-blink 1.15s ease-in-out infinite;
+}
+
+.animate-blue-pulse {
+  animation: blue-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-msg-enter {
+  animation: msg-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-msg-enter-user {
+  animation: msg-enter-user 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-msg-enter-assistant {
+  animation: msg-enter-assistant 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-msg-glow-settle {
+  animation: msg-glow-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-code-block-enter {
+  animation: code-block-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.animate-thinking-dot {
+  animation: thinking-dot 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-orb-reverse,
+  .animate-orb-breathe,
+  .animate-orb-pulse,
+  .animate-orb-plasma,
+  .animate-mic-blink,
+  .animate-blue-pulse,
+  .animate-msg-enter,
+  .animate-msg-enter-user,
+  .animate-msg-enter-assistant,
+  .animate-msg-glow-settle,
+  .animate-code-block-enter,
+  .animate-thinking-dot {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek neon cyan scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}
